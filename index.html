@@ -73,6 +73,16 @@ html,body{overflow-x:hidden}
  .hi{flex-direction:column;align-items:center;gap:8px}
  .pro{padding:24px 18px}
 }
+.hero{position:relative;background:linear-gradient(180deg,#001749 0,rgba(0,23,73,.85) 18%,rgba(0,23,73,0) 42%),#001749 url(catalogo-img/portada-catalogo.webp) center bottom/cover no-repeat;min-height:min(calc(56.25vw + 170px),1050px);padding:64px 0 120px}
+.hero .wrap{position:relative}
+.hero h1,.hero p,.hero .hi span{text-shadow:0 2px 14px rgba(0,23,73,.7)}
+@media(max-width:640px){.hero{background:linear-gradient(180deg,#001749 0,rgba(0,23,73,.85) 15%,rgba(0,23,73,0) 40%),#001749 url(catalogo-img/portada-catalogo-movil.webp) center bottom/cover no-repeat;min-height:calc(177.7vw + 150px);padding:40px 0 110px}}
+.pag{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 40px}
+.pag button{min-width:44px;height:44px;padding:0 14px;border-radius:12px;border:1.5px solid #E5E7EB;background:#fff;color:#011F47;font:700 15px Inter,sans-serif;cursor:pointer;transition:.2s}
+.pag button:hover:not(:disabled){border-color:#011F47}
+.pag button.on{background:#011F47;border-color:#011F47;color:#F4C430}
+.pag button:disabled{opacity:.4;cursor:default}
+.tp.pg{display:none}#count{scroll-margin-top:90px}
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="https://digital.ecuaconsulta.com/"><svg class="pin" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><path d="M60 6a42 42 0 0 1 42 42c0 29-33 59-39.4 64.6a4 4 0 0 1-5.2 0C51 107 18 77 18 48A42 42 0 0 1 60 6Z" fill="#F4C430"/><circle cx="60" cy="48" r="29" fill="#FFFFFF"/><rect x="42" y="48" width="10" height="15" rx="2" fill="#011F47"/><rect x="55.5" y="41" width="10" height="22" rx="2" fill="#011F47"/><rect x="69" y="33" width="10" height="30" rx="2" fill="#011F47"/></svg>EcuaConsulta&nbsp;<span>Digital</span></a><a class="hb" href="#" data-wa="Hola, quiero una página web para mi negocio">Quiero mi<span> página</span> web</a></div></header>
 <section class="hero"><div class="wrap">
@@ -209,6 +219,7 @@ html,body{overflow-x:hidden}
  <h3>Hostería en la selva</h3><p class="st">Estilo: Natural acogedor</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cabañas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Reservas por fechas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Experiencias</li></ul>
  <div class="acts"><a class="b1" href="hosteria-puyo/" target="_blank" rel="noopener">Ver demo</a><a class="b2" href="#" data-wa="Hola, me interesa la plantilla de Hostería en la selva (Puyo) para mi negocio">Quiero esta</a></div></div>
 </article></div>
+<nav class="pag" id="pag" aria-label="Páginas del catálogo"></nav>
 <div class="pro"><h2>Las 24 provincias del Ecuador</h2><p>Ya tenemos una plantilla en cada capital de provincia. ¿Tu rubro no está? Te hacemos una a medida.</p></div>
 </div>
 <section class="how"><div class="wrap"><h2>¿Cómo funciona?</h2><div class="hs">
@@ -222,7 +233,8 @@ html,body{overflow-x:hidden}
 const WHATSAPP = ''; // escribe tu número: 5939XXXXXXXX
 document.querySelectorAll('[data-wa]').forEach(a=>{const m=a.dataset.wa;a.href=WHATSAPP?'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m):'mailto:contacto@ecuaconsulta.com?subject='+encodeURIComponent('Página web')+'&body='+encodeURIComponent(m+'.');if(WHATSAPP)a.target='_blank';});
 let cat='todas';const sel=document.getElementById('ciu'),cards=[...document.querySelectorAll('.tp')];
-function f(){let n=0;cards.forEach(c=>{const ok=(cat==='todas'||c.dataset.cat===cat)&&(!sel.value||c.dataset.ciudad===sel.value);c.classList.toggle('hide',!ok);if(ok)n++;});document.getElementById('count').textContent=n+(n===1?' plantilla':' plantillas');}
+const POR=12,pag=document.getElementById('pag');let pg=1;
+function f(reset){if(reset!==false)pg=1;const vis=[];cards.forEach(c=>{const ok=(cat==='todas'||c.dataset.cat===cat)&&(!sel.value||c.dataset.ciudad===sel.value);c.classList.toggle('hide',!ok);if(ok)vis.push(c);});const n=vis.length,tot=Math.max(1,Math.ceil(n/POR));if(pg>tot)pg=tot;vis.forEach((c,k)=>c.classList.toggle('pg',k<(pg-1)*POR||k>=pg*POR));document.getElementById('count').textContent=n+(n===1?' plantilla':' plantillas')+(tot>1?' · página '+pg+' de '+tot:'');pag.innerHTML='';if(tot>1){const mk=(t,p,dis,on,lab)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(lab)b.setAttribute('aria-label',lab);b.disabled=dis;if(on){b.classList.add('on');b.setAttribute('aria-current','page');}b.onclick=()=>{pg=p;f(false);document.getElementById('count').scrollIntoView({behavior:'smooth',block:'start'});};pag.appendChild(b);};mk('‹',pg-1,pg===1,false,'Página anterior');for(let p=1;p<=tot;p++)mk(String(p),p,false,p===pg,'Página '+p);mk('›',pg+1,pg===tot,false,'Página siguiente');}}
 document.querySelectorAll('.fb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.fb').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.f;f();});
 sel.onchange=f;f();
 </script></body></html>
